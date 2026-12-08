@@ -1,0 +1,14 @@
+# Python virtual environments
+**/venv/
+**/.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+
+# Frontend dependencies
+node_modules/

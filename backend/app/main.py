@@ -22,3 +22,4 @@ def health_check():
         "status": "healthy",
         "service": "InsightFlow API"
     }
+gi
