@@ -1,8 +1,11 @@
+@'
 # Python virtual environments
+venv/
+backend/venv/
 **/venv/
 **/.venv/
 
-# Python generated files
+# Python cache
 __pycache__/
 *.py[cod]
 
@@ -12,3 +15,4 @@ __pycache__/
 
 # Frontend dependencies
 node_modules/
+'@ | Add-Content .gitignore
