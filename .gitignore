@@ -1,18 +1,23 @@
-@'
-# Python virtual environments
-venv/
-backend/venv/
-**/venv/
-**/.venv/
 
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
+.venv/
+venv/
 
 # Environment variables
 .env
-.env.*
 
-# Frontend dependencies
+# Node
 node_modules/
-'@ | Add-Content .gitignore
+frontend/dist/
+
+# IDE
+.vscode/
+
+# Storage
+storage/*
+
+# Testing
+.pytest_cache/
+.coverage

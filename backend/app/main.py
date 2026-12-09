@@ -1,9 +1,11 @@
 
 from fastapi import FastAPI
 
+from app.database.connection import test_connection
+
 app = FastAPI(
     title="InsightFlow AI",
-    description="Automated Data Engineering and Business Intelligence Platform",
+    description="Automated Data Engineering and BI Platform",
     version="1.0.0"
 )
 
@@ -22,4 +24,14 @@ def health_check():
         "status": "healthy",
         "service": "InsightFlow API"
     }
-gi
+
+
+@app.get("/health/database")
+def database_health():
+
+    result = test_connection()
+
+    return {
+        "database": "connected",
+        "test_query_result": result
+    }

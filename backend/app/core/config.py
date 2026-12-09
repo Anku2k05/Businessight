@@ -1,0 +1,30 @@
+
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+
+    DB_PASSWORD: str
+
+    DATABASE_URL: str = (
+        "postgresql+psycopg://insightflow:"
+        "{password}@localhost:5433/insightflow"
+    )
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        extra="ignore"
+    )
+
+    @property
+    def database_url(self):
+        return self.DATABASE_URL.format(
+            password=self.DB_PASSWORD
+        )
+
+
+settings = Settings()
