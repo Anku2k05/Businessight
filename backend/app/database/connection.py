@@ -26,3 +26,15 @@ def test_connection():
         )
 
         return result.scalar()
+
+def get_db():
+    """
+    Provide a database session for an API request.
+    Always close the session after the request finishes.
+    """
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()

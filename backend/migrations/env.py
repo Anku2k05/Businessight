@@ -13,6 +13,8 @@ from app.models.user import User
 from app.models.organization import Organization
 from app.models.membership import Membership
 from app.models.project import Project
+from app.models.dataset import Dataset
+from app.models.dataset_profile import DatasetProfile
 
 config = context.config
 

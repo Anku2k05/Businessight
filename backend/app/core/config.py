@@ -9,6 +9,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 class Settings(BaseSettings):
 
     DB_PASSWORD: str
+    AUTH_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     DATABASE_URL: str = (
         "postgresql+psycopg://insightflow:"

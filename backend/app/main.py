@@ -1,14 +1,20 @@
 
 from fastapi import FastAPI
 
+from app.api.auth import router as auth_router
+from app.api.organization import router as organization_router
+
 from app.database.connection import test_connection
+from app.api.datasets import router as datasets_router
 
 app = FastAPI(
     title="InsightFlow AI",
     description="Automated Data Engineering and BI Platform",
     version="1.0.0"
 )
-
+app.include_router(auth_router)
+app.include_router(organization_router)
+app.include_router(datasets_router)
 
 @app.get("/")
 def home():
