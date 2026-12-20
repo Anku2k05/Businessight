@@ -1,8 +1,10 @@
 
 import uuid
+from datetime import datetime
 
 from sqlalchemy import (
     BigInteger,
+    DateTime,
     ForeignKey,
     Integer,
     JSON,
@@ -12,8 +14,6 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base, TimestampMixin
-from datetime import datetime
-from sqlalchemy import DateTime
 
 
 class DatasetProfile(TimestampMixin, Base):
@@ -52,8 +52,14 @@ class DatasetProfile(TimestampMixin, Base):
         nullable=False,
     )
 
+    quality_issues: Mapped[list] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+    )
+
     profiled_at: Mapped[datetime] = mapped_column(
-    DateTime(timezone=True),
-    server_default=func.now(),
-    nullable=False,
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
     )

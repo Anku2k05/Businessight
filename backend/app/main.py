@@ -6,7 +6,8 @@ from app.api.organization import router as organization_router
 
 from app.database.connection import test_connection
 from app.api.datasets import router as datasets_router
-
+from app.api.analytics import router as analytics_router
+from app.api.dashboards import router as dashboards_router
 app = FastAPI(
     title="InsightFlow AI",
     description="Automated Data Engineering and BI Platform",
@@ -15,7 +16,8 @@ app = FastAPI(
 app.include_router(auth_router)
 app.include_router(organization_router)
 app.include_router(datasets_router)
-
+app.include_router(analytics_router)
+app.include_router(dashboards_router)
 @app.get("/")
 def home():
     return {
