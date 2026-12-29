@@ -12,6 +12,7 @@ from app.services.organization import add_organization_member
 from fastapi import Depends
 from app.dependencies.organization import get_organization_membership
 from app.models.membership import Membership
+from app.services.organization import get_user_organizations
 from app.dependencies.organization import (
     get_organization_membership,
     require_permission,
@@ -21,7 +22,12 @@ router = APIRouter(
     prefix="/api/v1/organizations",
     tags=["Organizations"]
 )
-
+@router.get("/", response_model=list[OrganizationResponse])
+def list_organizations(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return get_user_organizations(db, current_user)
 
 @router.post(
     "/",

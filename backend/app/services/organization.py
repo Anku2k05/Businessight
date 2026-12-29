@@ -104,3 +104,15 @@ def add_organization_member(
     db.refresh(membership)
 
     return membership
+
+def get_user_organizations(
+    db: Session,
+    current_user: User,
+):
+    return (
+        db.query(Organization)
+        .join(Membership, Membership.organization_id == Organization.id)
+        .filter(Membership.user_id == current_user.id)
+        .order_by(Organization.name)
+        .all()
+    )
