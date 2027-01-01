@@ -141,3 +141,14 @@ export const deleteDataset = async (
     `/api/v1/organizations/${organizationId}/datasets/${datasetId}`
   );
 };
+
+export const getDatasetProcessingStatus = async (
+  organizationId: string,
+  datasetId: string
+) => {
+  const response = await api.get(
+    `/api/v1/organizations/${organizationId}/datasets/${datasetId}/processing-status`
+  );
+
+  return response.data;
+};

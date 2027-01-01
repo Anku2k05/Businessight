@@ -109,14 +109,25 @@ export default function DatasetsPage({ organizationId }: Props) {
     }
   };
 
-  useEffect(() => {
-    setSelectedDataset(null);
-    setPreview(null);
-    setProfile(null);
-    setDetailsError("");
+  
+useEffect(() => {
+  setSelectedDataset(null);
+  setPreview(null);
+  setProfile(null);
+  setDetailsError("");
 
+  void loadDatasets();
+
+  // Refresh dataset statuses while background jobs are running.
+  const intervalId = window.setInterval(() => {
     void loadDatasets();
-  }, [organizationId]);
+  }, 4000);
+
+  return () => {
+    window.clearInterval(intervalId);
+  };
+}, [organizationId]);
+
 
   // Upload a CSV or XLSX file.
   const handleUpload = async (file?: File) => {

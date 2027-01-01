@@ -3,18 +3,14 @@ services:
   db:
     image: postgres:17
     container_name: insightflow_db
-
     environment:
       POSTGRES_USER: insightflow
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: insightflow
-
     ports:
       - "5433:5432"
-
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U insightflow -d insightflow"]
       interval: 5s
@@ -24,9 +20,30 @@ services:
   redis:
     image: redis:7-alpine
     container_name: insightflow_redis
-
     ports:
       - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    build:
+      context: ./backend
+    container_name: insightflow_worker
+    command: rq worker insightflow
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY}
+      DATABASE_URL: postgresql+psycopg://insightflow:${DB_PASSWORD}@db:5432/insightflow
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   postgres_data:
